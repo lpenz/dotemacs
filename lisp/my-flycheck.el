@@ -17,5 +17,12 @@
   (add-to-list 'safe-local-variable-values (quote ((flycheck-clang-language-standard . "c++17"))))
   )
 
+(use-package flycheck-omnilint
+  :straight (flycheck-omnilint :type git :host github :repo "lpenz/flycheck-omnilint")
+  :after flycheck
+  :demand t
+  :config
+  (flycheck-omnilint-setup))
+
 (provide 'my-flycheck)
 ;;; my-flycheck.el ends here
