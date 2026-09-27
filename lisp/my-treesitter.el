@@ -43,6 +43,7 @@
       '((python-mode . python-ts-mode)
         (sh-mode . bash-ts-mode)
         (json-mode . json-ts-mode)
+        (conf-toml-mode . toml-ts-mode)
         ))
 
 ;; Improve the quality of tree-sitter font-locking (highlighting)
