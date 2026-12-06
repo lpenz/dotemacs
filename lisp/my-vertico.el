@@ -27,6 +27,36 @@
     (with-selected-window (active-minibuffer-window)
       (execute-kbd-macro [down]))))
 
+;; Kill the selected buffer from `switch-to-buffer' with M-k.
+(defvar my-switch-to-buffer-map
+  (let ((map (make-sparse-keymap)))
+    (define-key map (kbd "M-k") #'my-switch-to-buffer-kill-buffer)
+    map)
+  "Extra keymap active while `switch-to-buffer' reads a buffer name.")
+
+(defun my-switch-to-buffer-kill-buffer ()
+  "Kill the buffer at the current `switch-to-buffer' candidate.
+The prompt stays open and the candidate list is refreshed."
+  (interactive)
+  (let* ((cand (vertico--candidate))
+         (name (and (stringp cand) (substring-no-properties cand)))
+         (buffer (and name (get-buffer name))))
+    (unless (buffer-live-p buffer)
+      (user-error "No live buffer at point"))
+    (when (kill-buffer buffer)
+      ;; `switch-to-buffer' completes over the live buffer list, so forcing a
+      ;; recomputation drops the killed buffer without restarting the prompt.
+      (setq vertico--input t)
+      (vertico--exhibit))))
+
+(defun my-switch-to-buffer-setup ()
+  "Install `my-switch-to-buffer-map' for `switch-to-buffer'."
+  (when (eq this-command 'switch-to-buffer)
+    (use-local-map (make-composed-keymap my-switch-to-buffer-map
+                                         (current-local-map)))))
+
+(add-hook 'minibuffer-setup-hook #'my-switch-to-buffer-setup 100)
+
 (use-package consult
   :demand t
   :after embark-consult
