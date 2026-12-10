@@ -28,20 +28,6 @@
   (text-mode-ispell-word-completion nil)
   )
 
-;; Makes corfu works in terminal
-;; (remove this after upgrading to Emacs 31)
-(straight-use-package
- '(corfu-terminal
-   :type git
-   :repo "https://codeberg.org/akib/emacs-corfu-terminal.git"))
-
-(use-package corfu-terminal
-  :demand t
-  :after corfu
-  :config
-  (corfu-terminal-mode)
-  )
-
 (use-package cape
   :demand t
   :after corfu
