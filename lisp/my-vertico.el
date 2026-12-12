@@ -10,7 +10,7 @@
   (vertico-mode)
   (setq vertico-count 20)
   :general
-  ("<f4>" 'vertico-down-from-outside)
+  ("<f4>" 'my-f4-next-error-or-vertico-down)
   ("SPC a" 'ff-find-other-file)
   ("<f10>" 'save-then-compile)
   (:keymaps 'vertico-map "<next>" 'vertico-scroll-up)
@@ -25,7 +25,29 @@
     "Move to next candidate in minibuffer, even when minibuffer isn't selected."
     (interactive)
     (with-selected-window (active-minibuffer-window)
-      (execute-kbd-macro [down]))))
+      (execute-kbd-macro [down])))
+  (defun my-f4-next-error-or-vertico-down ()
+    "Go to next compilation error when a compilation buffer is visible.
+Otherwise, move to next vertico candidate from outside the minibuffer."
+    (interactive)
+    (cond
+     ((and (fboundp 'active-minibuffer-window) (active-minibuffer-window))
+      (vertico-down-from-outside))
+     ((catch 'found
+        (dolist (w (window-list))
+          (when (with-current-buffer (window-buffer w)
+                  (derived-mode-p 'compilation-mode))
+            (throw 'found t)))
+        nil)
+      ;; Do not force a display action here: `next-error' already reuses
+      ;; the window that shows the compilation buffer and switches the
+      ;; current window to the error's source.  Overriding it (e.g. with
+      ;; `display-buffer-same-window') makes `compilation-goto-locus'
+      ;; put the compilation buffer into the current window instead,
+      ;; swapping the two windows.
+      (next-error))
+     (t
+      (vertico-down-from-outside)))))
 
 ;; Kill the selected buffer from `switch-to-buffer' with M-k.
 (defvar my-switch-to-buffer-map
