@@ -23,20 +23,11 @@
 
 (declare-function straight-use-package "ext:straight.el")
 
-;; install use-package
-(straight-use-package 'use-package)
+;; `use-package' is built-in since Emacs 29; no need to install it via straight.
+(require 'use-package)
 
-(declare-function use-package "ext:use-package-core.el")
-
-(use-package straight
-  :demand t
-  :custom
-  (straight-use-package-by-default t))
-
-(use-package use-package
-  :demand t
-  :custom
-  (use-package-always-defer t))
+(setq straight-use-package-by-default t)
+(setq use-package-always-defer t)
 
 (provide 'my-pkgmgmt)
 ;;; my-pkgmgmt.el ends here
