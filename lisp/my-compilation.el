@@ -11,6 +11,13 @@
   ;; set cursor to follow compilation output
   (setq compilation-scroll-output t))
 
+;; Kill the compilation with "SPC k" while in a compilation buffer
+
+(use-package emacs
+  :general
+  (:predicate '(derived-mode-p 'compilation-mode)
+   "SPC k" 'kill-compilation))
+
 ;; Add ansi support to compilation buffer:
 
 (require 'ansi-color)
