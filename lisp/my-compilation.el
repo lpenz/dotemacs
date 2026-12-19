@@ -5,11 +5,11 @@
 
 ;;; Code:
 
-;; Make compilation buffer tail by default
+;; Make compilation buffer follow output until the first error
 
 (with-eval-after-load 'compile
-  ;; set cursor to follow compilation output
-  (setq compilation-scroll-output t))
+  ;; follow output, but stop scrolling when the first error appears
+  (setq compilation-scroll-output 'first-error))
 
 ;; Kill the compilation with "SPC k" while in a compilation buffer
 
