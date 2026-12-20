@@ -14,7 +14,7 @@
             (lambda () (setq gc-cons-threshold normal-gc-cons-threshold))))
 (setq-default gnutls-algorithm-priority "NORMAL:-VERS-TLS1.3")
 
-(add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
+(add-to-list 'load-path (expand-file-name "user-lisp" user-emacs-directory))
 
 (let ((file-name-handler-alist nil))
   (dolist (mod '(my-basics

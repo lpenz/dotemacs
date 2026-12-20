@@ -5,6 +5,12 @@
               native-comp-async-query-on-exit t
               native-comp-jit-compilation-deny-list '("\\(?:[/\\\\]\\.dir-locals\\.el$\\)"))
 (setq load-prefer-newer t)
+;; Emacs 31+ byte-compiles and scrapes `user-lisp-directory' before
+;; init.el loads straight.el and its packages, so use-package forms in
+;; user-lisp fail during that pass.  Let init.el load the modules after
+;; straight is ready instead.
+(when (boundp 'user-lisp-auto-scrape)
+  (setq user-lisp-auto-scrape nil))
 (scroll-bar-mode -1)
 (tool-bar-mode -1)
 (tooltip-mode -1)

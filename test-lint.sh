@@ -2,7 +2,7 @@
 
 set -e -x
 
-trap 'find lisp -name "*.elc" -delete' EXIT
+trap 'find user-lisp -name "*.elc" -delete' EXIT
 
 emacs --batch \
     --eval '(progn
@@ -16,7 +16,7 @@ emacs --batch \
                  (load-file user-init-file)
                  (run-hooks (quote after-init-hook))
                  (let ((byte-compile-error-on-warn t)
-                       (files (directory-files "lisp" t "\\.el$")))
+                       (files (directory-files "user-lisp" t "\\.el$")))
                    ;; 1. Byte-compile check
                    (dolist (file files)
                      (message "Byte-compiling %s..." file)
