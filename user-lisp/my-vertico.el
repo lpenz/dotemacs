@@ -84,14 +84,12 @@ The prompt stays open and the candidate list is refreshed."
   :after embark-consult
   :config
 
-  ;; Adds support for * as consult-line-thing-at-point
-  (consult-customize
-   consult-line
-   :add-history (seq-some #'thing-at-point '(region symbol)))
+  ;; Adds support for * as consult-line-thing-at-point.
+  (consult--customize-put '(consult-line) :add-history
+                          '(seq-some #'thing-at-point '(region symbol)))
   (defalias 'consult-line-thing-at-point 'consult-line)
-  (consult-customize
-   consult-line-thing-at-point
-   :initial (thing-at-point 'symbol))
+  (consult--customize-put '(consult-line-thing-at-point) :initial
+                          '(thing-at-point 'symbol))
   (setq xref-show-xrefs-function #'consult-xref
         xref-show-definitions-function #'consult-xref)
 

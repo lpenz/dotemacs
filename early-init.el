@@ -5,12 +5,17 @@
               native-comp-async-query-on-exit t
               native-comp-jit-compilation-deny-list '("\\(?:[/\\\\]\\.dir-locals\\.el$\\)"))
 (setq load-prefer-newer t)
-;; Emacs 31+ byte-compiles and scrapes `user-lisp-directory' before
-;; init.el loads straight.el and its packages, so use-package forms in
-;; user-lisp fail during that pass.  Let init.el load the modules after
-;; straight is ready instead.
-(when (boundp 'user-lisp-auto-scrape)
-  (setq user-lisp-auto-scrape nil))
+;; Emacs 31 prepares `user-lisp-directory' before init.el loads straight.el
+;; and general.el.  Load the use-package keyword shims here and in native
+;; compilation subprocesses, which otherwise macroexpand the same sources in
+;; a pristine environment and produce incompatible .eln files.
+(load (expand-file-name "use-package-shims.el" user-emacs-directory) nil t)
+(defvar native-comp-async-env-modifier-form nil)
+(setq native-comp-async-env-modifier-form
+      `(progn
+         ,native-comp-async-env-modifier-form
+         (load ,(expand-file-name "use-package-shims.el" user-emacs-directory)
+               nil t)))
 (scroll-bar-mode -1)
 (tool-bar-mode -1)
 (tooltip-mode -1)

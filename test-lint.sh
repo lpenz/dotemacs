@@ -2,7 +2,8 @@
 
 set -e -x
 
-trap 'find user-lisp -name "*.elc" -delete' EXIT
+trap 'find user-lisp -name "*.elc" -delete; rm -f user-lisp/.user-lisp-autoloads.el' EXIT
+rm -f user-lisp/.user-lisp-autoloads.el
 
 emacs --batch \
     --eval '(progn
@@ -17,6 +18,12 @@ emacs --batch \
                  (run-hooks (quote after-init-hook))
                  (let ((byte-compile-error-on-warn t)
                        (files (directory-files "user-lisp" t "\\.el$")))
+                   ;; Ignore the generated autoload file from the user-lisp
+                   ;; scrape; only our own sources are subject to these checks.
+                   (setq files
+                         (cl-remove-if
+                          (lambda (f) (string-suffix-p ".user-lisp-autoloads.el" f))
+                          files))
                    ;; 1. Byte-compile check
                    (dolist (file files)
                      (message "Byte-compiling %s..." file)
