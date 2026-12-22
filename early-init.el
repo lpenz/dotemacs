@@ -16,11 +16,11 @@
          ,native-comp-async-env-modifier-form
          (load ,(expand-file-name "use-package-shims.el" user-emacs-directory)
                nil t)))
-(scroll-bar-mode -1)
-(tool-bar-mode -1)
-(tooltip-mode -1)
-(menu-bar-mode -1)
-(set-fringe-mode 10)
+(when (fboundp 'scroll-bar-mode) (scroll-bar-mode -1))
+(when (fboundp 'tool-bar-mode) (tool-bar-mode -1))
+(when (fboundp 'tooltip-mode) (tooltip-mode -1))
+(when (fboundp 'menu-bar-mode) (menu-bar-mode -1))
+(when (fboundp 'set-fringe-mode) (set-fringe-mode 10))
 (setq visible-bell nil)
 (setq-default inhibit-startup-screen t
               inhibit-startup-message t
