@@ -19,5 +19,6 @@
 /.lsp-session*
 /tree-sitter/
 /projects
+/projects.eld
 *.elc
 /user-lisp/.user-lisp-autoloads.el
